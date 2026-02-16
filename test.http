@@ -1,0 +1,103 @@
+### List of Customers
+GET http://localhost:4004/odata/v4/incident/Customers
+
+### Create a new Customer
+POST http://localhost:4004/odata/v4/incident/Customers
+Content-Type: application/json
+
+{
+    "username": "Baani Goyal",
+    "department": "IT ",
+    "contact_email": "bgan33@gmail.com",
+    "contact_phone": "8602675432",
+    "contact_location": "Delhi"
+}
+
+### List of Agents
+GET http://localhost:4004/odata/v4/incident/Agents
+
+###
+POST http://localhost:4004/odata/v4/incident/Agents
+Content-Type: application/json
+
+{
+    "username": "Zara Khan",
+    "specialization": "Infrastructure",
+    "email": "zara9@xyz.com"
+}
+
+### List of Incidents
+GET http://localhost:4004/odata/v4/incident/Total_Incidents
+
+### 1. Create a New Incident (Triggers 'before CREATE' handler)
+
+
+POST http://localhost:4004/odata/v4/incident/Total_Incidents
+Content-Type: application/json
+
+{
+    "title": "Network Connection Issue",
+    "description": "Cannot connect to the office VPN",
+    "priority": "HIGH",
+    "status": "NEW",
+    "reporter_ID": "db948cdc-6a48-4c1b-96c3-be0b40d01af6",
+    "assignedTo_ID": "21a62511-ca93-4bc5-8116-348dd1323fed",
+    "slaStatus": "BREACH"
+}
+
+### 2. Update Incident Status to Resolved (Triggers 'before UPDATE' handler)
+# Replace {{incidentId}} with the ID from the POST response above
+PATCH http://localhost:4004/odata/v4/incident/Total_Incidents({{}})
+Content-Type: application/json
+
+{
+    "status": "RESOLVED"
+}
+
+### 3. Assign an Agent to an Incident
+# Replace {{incidentId}} and {{agentId}} with actual UUIDs
+PATCH http://localhost:4004/odata/v4/incident/Total_Incidents({{}})
+Content-Type: application/json
+
+{
+    "assignedTo_ID": "{}"
+}
+
+### Deleting Users
+DELETE http://localhost:4004/odata/v4/incident/Users
+
+### Deleting Incidents
+DELETE http://localhost:4004/odata/v4/incident/Total_Incidents
+
+
+
+### SLA ANALYTIC SERVICE
+
+### For SLA Policy
+GET http://localhost:4004/odata/v4/slaanalytics/SLAPolicies
+
+### Create new policy 
+POST http://localhost:4004/odata/v4/slaanalytics/SLAPolicies
+Content-Type: application/json
+
+{
+    "priority": "LOW",
+    "resolution_Time_Hours": 72,
+    "active": true
+}
+
+### ESCALATION LOG
+
+### List of Escalation log
+GET http://localhost:4004/odata/v4/slaanalytics/EscalationLogs
+
+### CREATE Escalation Insert Log Entry 1 (High Priority Breach)
+
+POST http://localhost:4004/odata/v4/slaanalytics/EscalationLogs
+Content-Type: application/json
+
+{
+    "incident_ID": "9ca72e19-ec3c-4e94-8b2b-dde9507a0ce2",
+    "escalatedTo_ID": "40c9e735-4f4a-4ba9-af90-107063f6ac08",
+    "reason": "Escalated to Vendor: Awaiting Third-Party Input"
+}
